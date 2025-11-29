@@ -1,0 +1,154 @@
+@import "tw-animate-css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+
+    /* Rammis Brand Colors */
+    --primary: 216 61% 30%;          /* Blue: #1D437F */
+    --primary-foreground: 0 0% 98%;  /* White text for contrast */
+    --secondary: 198 57% 53%;        /* Light Blue: #469FC9 */
+    --secondary-foreground: 0 0% 98%; /* White text for contrast */
+    --grey: 0 0% 67%;                /* Grey: #AAABAB */
+    --red: 348 51% 41%;              /* Red: #9F2E41 */
+    --olive: 48 46% 27%;             /* Olive Green: #635E28 */
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 348 51% 41%;      /* Red: #9F2E41 for destructive actions */
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 216 61% 30%;          /* Blue for charts */
+    --chart-2: 198 57% 53%;          /* Light Blue for charts */
+    --chart-3: 48 46% 27%;           /* Olive Green for charts */
+    --chart-4: 348 51% 41%;          /* Red for charts */
+    --chart-5: 0 0% 67%;             /* Grey for charts */
+    --radius: 0.5rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 216 61% 30%;          /* Blue: #1D437F */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 198 57% 53%;        /* Light Blue: #469FC9 */
+    --secondary-foreground: 0 0% 98%;
+    --grey: 0 0% 67%;                /* Grey: #AAABAB */
+    --red: 348 51% 41%;              /* Red: #9F2E41 */
+    --olive: 48 46% 27%;             /* Olive Green: #635E28 */
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 348 51% 41%;      /* Red: #9F2E41 */
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 216 61% 30%;          /* Blue */
+    --chart-2: 198 57% 53%;          /* Light Blue */
+    --chart-3: 48 46% 27%;           /* Olive Green */
+    --chart-4: 348 51% 41%;          /* Red */
+    --chart-5: 0 0% 67%;             /* Grey */
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Custom styles using Rammis brand colors */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90;
+  }
+  .btn-destructive {
+    @apply bg-red text-white hover:bg-red/90;
+  }
+  .btn-olive {
+    @apply bg-olive text-white hover:bg-olive/90;
+  }
+  .badge-primary {
+    @apply bg-primary text-primary-foreground;
+  }
+  .badge-secondary {
+    @apply bg-secondary text-secondary-foreground;
+  }
+  .badge-grey {
+    @apply bg-grey text-foreground;
+  }
+  .badge-red {
+    @apply bg-red text-white;
+  }
+  .badge-olive {
+    @apply bg-olive text-white;
+  }
+}
+
+/* Custom animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
